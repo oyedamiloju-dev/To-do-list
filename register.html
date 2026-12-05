@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <div class="links">
+    <span style="font-weight:700; font-size:20px;">TaskDash</span>
+  </div>
+  <div class="actions">
+    <span class="toggle" id="themeToggle">🌙</span>
+  </div>
+</nav>
+
+<main>
+  <div class="card">
+    <h2>Create an Account</h2>
+
+    <form id="registerForm">
+      <input type="text" id="regUser" placeholder="Username">
+      <input type="password" id="regPass" placeholder="Password">
+      <button class="primary" type="submit">Register</button>
+    </form>
+
+    <a href="login.html">Already have an account? Log in</a>
+  </div>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-database-compat.js"></script>
+
+<script src="../js/firebase.js"></script>
+<script src="./app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,282 @@
+/* =========================================================
+   NEO-MODERN DASHBOARD UI — FINAL VERSION
+   Accent: Green (#10b981)
+   ========================================================= */
+
+/* ---------- Root Variables ---------- */
+:root {
+  --accent: #10b981;
+  --accent-hover: #0e9f6e;
+
+  --bg: #f5f6f8;
+  --card: #ffffff;
+  --text: #1f2937;
+  --text-muted: #6b7280;
+  --border: #e5e7eb;
+
+  --radius: 12px;
+  --shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+/* ---------- Dark Mode Variables ---------- */
+.dark {
+  --bg: #111827;
+  --card: #1f2937;
+  --text: #f3f4f6;
+  --text-muted: #9ca3af;
+  --border: #374151;
+  --shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+/* ---------- Global ---------- */
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ---------- Top Navigation Bar ---------- */
+nav {
+  width: 100%;
+  background: var(--card);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav .links a {
+  margin-right: 20px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+nav .links a:hover {
+  color: var(--accent);
+}
+
+nav .actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+nav button {
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+nav button:hover {
+  background: var(--accent-hover);
+}
+
+/* ---------- Main Container ---------- */
+main {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--card);
+  padding: 24px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  margin-bottom: 24px;
+  transition: background 0.3s, border 0.3s;
+}
+
+/* ---------- Inputs ---------- */
+input, select {
+  width: 100%;
+  padding: 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  font-size: 16px;
+  margin-bottom: 16px;
+  background: var(--card);
+  color: var(--text);
+  transition: border 0.2s;
+}
+
+input:focus, select:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+/* ---------- Buttons ---------- */
+button.primary {
+  width: 100%;
+  padding: 14px;
+  border-radius: var(--radius);
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button.primary:hover {
+  background: var(--accent-hover);
+}
+
+button.small {
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* ---------- Task Cards ---------- */
+.task {
+  background: var(--card);
+  padding: 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s;
+}
+
+.task:hover {
+  transform: translateY(-3px);
+}
+
+/* Priority Colors */
+.priority-high { border-left: 6px solid #ef4444; }
+.priority-medium { border-left: 6px solid #f59e0b; }
+.priority-low { border-left: 6px solid #10b981; }
+
+/* Category Tag */
+.tag {
+  display: inline-block;
+  padding: 4px 10px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 999px;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+/* ---------- Toast Notifications ---------- */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--accent);
+  color: #fff;
+  padding: 14px 20px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.4s, transform 0.4s;
+  z-index: 200;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Profile Page ---------- */
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 999px;
+  background: var(--border);
+  margin-bottom: 20px;
+  object-fit: cover;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 12px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  width: 0%;
+  transition: width 0.4s;
+}
+
+/* ---------- Dark Mode Toggle ---------- */
+.toggle {
+  cursor: pointer;
+  font-size: 20px;
+  color: var(--text);
+  transition: color 0.2s;
+}
+
+.toggle:hover {
+  color: var(--accent);
+}
+
+/* ============================
+   DARK MODE
+   ============================ */
+
+body.dark {
+  background-color: #121212;
+  color: #ffffff;
+}
+
+/* Navbar */
+body.dark nav {
+  background-color: #1e1e1e;
+  color: #ffffff;
+}
+
+/* Cards */
+body.dark .card {
+  background-color: #1e1e1e;
+  color: #ffffff;
+  border-color: #333;
+}
+
+/* Task items */
+body.dark .task {
+  background-color: #1e1e1e;
+  color: #ffffff;
+  border-color: #333;
+}
+
+/* Inputs */
+body.dark input,
+body.dark select,
+body.dark textarea {
+  background-color: #1e1e1e;
+  color: #ffffff;
+  border-color: #333;
+}
+
+/* Toast */
+body.dark .toast {
+  background-color: #333;
+  color: #fff;
+}
